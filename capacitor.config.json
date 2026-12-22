@@ -1,0 +1,6 @@
+{
+  "appId": "com.sports.score",
+  "appName": "คะแนนกีฬา",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
