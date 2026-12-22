@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>คะแนนกีฬา</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f172a;
+      --primary-blue: #1e3a8a;
+      --accent: #2563eb;
+      --gold: #f59e0b;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --success: #059669;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Sarabun', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: white;
+      padding: 24px 20px 26px;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.25);
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    header p {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+
+    .container {
+      padding: 18px 16px 30px;
+      max-width: 520px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border);
+    }
+
+    .formula-badge {
+      display: inline-block;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .unit-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: #eff6ff;
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 13px 60px 13px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 17px;
+      font-weight: 600;
+      outline: none;
+      background: #f8fafc;
+      color: var(--text-main);
+      transition: 0.2s;
+    }
+
+    input[type="number"]:focus {
+      border-color: var(--accent);
+      background: white;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .input-unit {
+      position: absolute;
+      right: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s, opacity 0.2s;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn-calc {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: white;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.28);
+    }
+
+    .btn-clear {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .result-card {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: white;
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.2);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+    }
+
+    .result-label {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .result-value {
+      font-size: 40px;
+      font-weight: 700;
+      color: #fbbf24;
+      line-height: 1.15;
+    }
+
+    .result-unit {
+      font-size: 16px;
+      font-weight: 500;
+      color: #e2e8f0;
+      margin-left: 6px;
+    }
+
+    .result-detail {
+      margin-top: 8px;
+      font-size: 13.5px;
+      color: #94a3b8;
+    }
+
+    .alert-box {
+      display: none;
+      margin-top: 12px;
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .alert-box.show {
+      display: block;
+    }
+
+    .sample-hint {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>คะแนนกีฬา</h1>
+    <p>คำนวณคะแนนรวมจากลูกยิง 2 แต้ม และ 3 แต้ม</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="formula-badge">
+        สูตร: คะแนนรวม = (ครั้งที่ยิง 2 แต้ม × 2) + (ครั้งที่ยิง 3 แต้ม × 3)
+      </div>
+
+      <div class="form-group">
+        <label for="twoPoints">
+          <span>จำนวนครั้งที่ยิงได้ 2 แต้ม</span>
+          <span class="unit-tag">1–1,000 ครั้ง</span>
+        </label>
+        <div class="input-wrap">
+          <input type="number" id="twoPoints" inputmode="numeric" placeholder="กรอกจำนวนเต็ม เช่น 4" />
+          <span class="input-unit">ครั้ง</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="threePoints">
+          <span>จำนวนครั้งที่ยิงได้ 3 แต้ม</span>
+          <span class="unit-tag">1–1,000 ครั้ง</span>
+        </label>
+        <div class="input-wrap">
+          <input type="number" id="threePoints" inputmode="numeric" placeholder="กรอกจำนวนเต็ม เช่น 3" />
+          <span class="input-unit">ครั้ง</span>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-calc" onclick="calculateScore()">คำนวณ</button>
+        <button class="btn-clear" onclick="clearAll()">ล้าง</button>
+      </div>
+
+      <div id="alertBox" class="alert-box"></div>
+    </section>
+
+    <section class="result-card">
+      <div class="result-label">ผลลัพธ์คะแนนรวม</div>
+      <div class="result-value" id="totalScore">-<span class="result-unit">แต้ม</span></div>
+      <div class="result-detail" id="scoreDetail">กรอกข้อมูลทั้ง 2 ช่อง แล้วกดคำนวณ</div>
+    </section>
+
+    <div class="sample-hint">
+      ตัวอย่างทดสอบ: ยิง 2 แต้ม <b>4</b> ครั้ง, ยิง 3 แต้ม <b>3</b> ครั้ง = <b>17 แต้ม</b>
+    </div>
+  </main>
+
+  <script>
+    function clearOldResult() {
+      document.getElementById('totalScore').innerHTML = '-<span class="result-unit">แต้ม</span>';
+      document.getElementById('scoreDetail').innerText = 'ยังไม่มีผลลัพธ์ที่คำนวณ';
+    }
+
+    function showAlert(msg) {
+      const box = document.getElementById('alertBox');
+      box.innerText = msg;
+      box.classList.add('show');
+    }
+
+    function hideAlert() {
+      const box = document.getElementById('alertBox');
+      box.innerText = '';
+      box.classList.remove('show');
+    }
+
+    function parseStrictInt(raw) {
+      if (!/^\d+$/.test(raw)) return null;
+      const num = Number(raw);
+      return Number.isInteger(num) ? num : null;
+    }
+
+    function calculateScore() {
+      const rawTwo = document.getElementById('twoPoints').value.trim();
+      const rawThree = document.getElementById('threePoints').value.trim();
+
+      if (rawTwo === '' || rawThree === '') {
+        clearOldResult();
+        showAlert('กรุณากรอกจำนวนครั้งให้ครบทั้ง 2 ช่อง (ห้ามเว้นว่าง)');
+        return;
+      }
+
+      const twoCount = parseStrictInt(rawTwo);
+      const threeCount = parseStrictInt(rawThree);
+
+      if (twoCount === null || threeCount === null) {
+        clearOldResult();
+        showAlert('กรุณากรอกเป็นจำนวนเต็มเท่านั้น (ไม่ใส่ทศนิยมหรือตัวอักษร)');
+        return;
+      }
+
+      if (twoCount < 1 || twoCount > 1000 || threeCount < 1 || threeCount > 1000) {
+        clearOldResult();
+        showAlert('จำนวนครั้งต้องอยู่ระหว่าง 1 ถึง 1,000 ครั้งทั้งสองช่อง');
+        return;
+      }
+
+      hideAlert();
+      const total = (twoCount * 2) + (threeCount * 3);
+      document.getElementById('totalScore').innerHTML = `${total}<span class="result-unit">แต้ม</span>`;
+      document.getElementById('scoreDetail').innerText =
+        `คำนวณจาก (${twoCount} × 2) + (${threeCount} × 3) = ${total} แต้ม`;
+    }
+
+    function clearAll() {
+      document.getElementById('twoPoints').value = '';
+      document.getElementById('threePoints').value = '';
+      hideAlert();
+      clearOldResult();
+      document.getElementById('twoPoints').focus();
+    }
+  </script>
+</body>
+</html>
